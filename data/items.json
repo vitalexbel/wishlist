@@ -18,7 +18,7 @@
     "title": "Форма для канеле силиконовая",
     "short": "Большая, 21.5 на 28.8 см",
     "description": "",
-    "price": 623,
+    "price": 630,
     "priority": 2,
     "reserved": false,
     "image": "",
@@ -48,8 +48,113 @@
     "links": [
       {
         "shop": "Ozon",
-        "label": "",
+        "label": "Нужная модель",
         "url": "https://www.ozon.ru/product/balaklava-powderlife-premium-1-sht-5351704513/"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Паяльник FMchip FM03 65 Вт",
+    "short": "Без доп.стержней",
+    "description": "",
+    "price": 1200,
+    "priority": 2,
+    "reserved": false,
+    "image": "",
+    "icon": "gift",
+    "search": false,
+    "searchQuery": "",
+    "links": [
+      {
+        "shop": "Ozon",
+        "label": "Объявление 1",
+        "url": "https://www.ozon.ru/product/fmchip-payalnik-65-vt-2383284224/"
+      },
+      {
+        "shop": "Ozon",
+        "label": "Объявление 2",
+        "url": "https://www.ozon.ru/product/fmchip-payalnik-65-vt-2897476507/"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Кардридер UGREEN CM812",
+    "short": "Чёрный",
+    "description": "",
+    "price": 1500,
+    "priority": 3,
+    "reserved": false,
+    "image": "",
+    "icon": "gift",
+    "search": false,
+    "searchQuery": "",
+    "links": [
+      {
+        "shop": "Ozon",
+        "label": "Нужная модель",
+        "url": "https://www.ozon.ru/product/kardrider-ugreen-cm812-45167-4-in-1-card-reader-tsvet-chernyy-1782201254/"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Лоток 5 секций, сетка, чёрный",
+    "short": "Именно эта модель",
+    "description": "",
+    "price": 1200,
+    "priority": 1,
+    "reserved": false,
+    "image": "",
+    "icon": "gift",
+    "search": false,
+    "searchQuery": "",
+    "links": [
+      {
+        "shop": "Ozon",
+        "label": "Нужная модель",
+        "url": "https://www.ozon.ru/product/lotok-gorizontalnyy-5-sektsiy-3931822994/"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Отвертка аккумуляторная",
+    "short": "Модель примерная, но отзывы вроде норм",
+    "description": "",
+    "price": 2000,
+    "priority": 3,
+    "reserved": false,
+    "image": "",
+    "icon": "gift",
+    "search": false,
+    "searchQuery": "",
+    "links": [
+      {
+        "shop": "Ozon",
+        "label": "Xiaomi 4V 2000mAh",
+        "url": "https://www.ozon.ru/product/akkumulyatornaya-otvertka-4v-2000mah-26-bits-set-3801262-2964594123/"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Тёрка для цедры",
+    "short": "Модель примерная, но вроде норм",
+    "description": "",
+    "price": 650,
+    "priority": 2,
+    "reserved": false,
+    "image": "",
+    "icon": "gift",
+    "search": false,
+    "searchQuery": "",
+    "links": [
+      {
+        "shop": "Ozon",
+        "label": "",
+        "url": "https://www.ozon.ru/product/uzkaya-terka-dlya-tsedry-syra-shokolada-orehov-chernaya-712602198/"
       }
     ]
   }
