@@ -56,23 +56,21 @@ h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;margin:10px 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;padding:18px 0 10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 3px 12px rgba(38,51,43,.06);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.art{position:relative;height:170px;display:flex;align-items:center;justify-content:center}
-.art::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.5),transparent 60%)}
-.pic{width:120px;height:90px;position:relative;transition:transform .25s}
-.card:hover .pic{transform:scale(1.05)}
-.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tag{position:absolute;top:12px;left:12px;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:99px}
-.badges{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;z-index:2}
-.badges .tag{position:static}
-.tag-model{background:#fff8ee;color:#6d4e0a;border:1px dashed #d9b96a}
+.card.is-reserved{opacity:.75}
+.card.is-reserved:hover{transform:none}
+
+.card-top{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px 0}
+.tag{font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:99px}
 .tag.p1{background:var(--cran);color:#fff}
 .tag.p2{background:var(--amber);color:#3d2c05}
 .tag.p3{background:#dce8d4;color:#2c4a33}
 .tag.res{background:#44524a;color:#f4efe4}
-.card-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card h3{font-size:1.2rem;line-height:1.3}
+.tag-model{background:#fff8ee;color:#6d4e0a;border:1px dashed #d9b96a}
+
+.card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:1.25rem;line-height:1.3}
 .note{font-size:.93rem;color:#4a5a4f}
-.props{font-size:.88rem;color:#5a6a5e;background:#f3f0e6;border-radius:8px;padding:6px 10px;margin-top:2px}
+.props{font-size:.88rem;color:#5a6a5e;background:#f3f0e6;border-radius:8px;padding:6px 10px}
 .price{font-weight:700;background:#fbf1da;border:1px dashed #d9b96a;color:#6d4e0a;padding:4px 10px;border-radius:8px}
 .meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 
@@ -172,18 +170,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const fmt=new Intl.NumberFormat("ru-RU");
 const state={q:"",filter:"all",sort:"priority"};
 let CONFIG={},ITEMS=[];
-const THEMES=[{bg:"#f7e2d2",fg:"#b3541e"},{bg:"#e4ecdd",fg:"#1e5c40"},{bg:"#f9e9c8",fg:"#8a6108"},{bg:"#f4dfe2",fg:"#9c1c33"},{bg:"#dfe9f0",fg:"#2f6f9f"}];
-const ICONS={
-game:'<circle cx="58" cy="26" r="8"/><path d="M42 44Q58 35 74 44L83 57Q75 62 68 57L72 72H44L48 57Q41 62 33 57Z"/><rect x="86" y="52" width="24" height="24" rx="6"/><circle cx="93" cy="59" r="1.6" fill="currentColor" stroke="none"/><circle cx="103" cy="69" r="1.6" fill="currentColor" stroke="none"/>',
-headphones:'<path d="M32 64v-10a28 28 0 0 1 56 0v10"/><rect x="26" y="60" width="14" height="22" rx="6"/><rect x="80" y="60" width="14" height="22" rx="6"/>',
-moka:'<path d="M46 30H74L80 50L73 74H47L40 50Z"/><path d="M46 30L50 22H70L74 30"/><rect x="56" y="14" width="8" height="6" rx="2"/><path d="M79 40Q94 46 81 60"/>',
-certificate:'<rect x="24" y="26" width="72" height="42" rx="8"/><path d="M60 34l3.2 6.4 7 .9-5.1 5 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5.1-5 7-.9Z"/>',
-blanket:'<rect x="28" y="30" width="64" height="13" rx="6"/><rect x="28" y="45" width="64" height="13" rx="6"/><rect x="28" y="60" width="64" height="13" rx="6"/>',
-pen:'<path d="M60 16L75 42L60 72L45 42Z"/><path d="M60 42V58"/><circle cx="60" cy="45" r="3"/>',
-lamp:'<circle cx="60" cy="40" r="17"/><path d="M53 40q7 9 14 0"/><path d="M54 60h12M55 66h10M57 72h6"/>',
-mug:'<rect x="42" y="30" width="36" height="46" rx="9"/><rect x="46" y="21" width="28" height="9" rx="4"/>',
-gift:'<rect x="26" y="30" width="68" height="10" rx="4"/><rect x="31" y="40" width="58" height="36" rx="5"/><path d="M60 30v46"/><path d="M60 30q-16 0-14-11q1.6-8.8 14 3q12.4-11.8 14-3q2 11-14 11"/>'
-};
+const THEMES=[{fg:"#b3541e"},{fg:"#1e5c40"},{fg:"#8a6108"},{fg:"#9c1c33"},{fg:"#2f6f9f"}];
 const CMP={priority:(a,b)=>a.priority-b.priority||a.price-b.price,"price-asc":(a,b)=>a.price-b.price,"price-desc":(a,b)=>b.price-a.price,name:(a,b)=>a.title.localeCompare(b.title,"ru")};
 
 async function loadData(){
@@ -198,7 +185,7 @@ function visible(){
   const arr=ITEMS.filter(it=>{
     if(state.filter==="free"&&it.reserved)return false;
     if(state.filter==="reserved"&&!it.reserved)return false;
-    if(state.q){const h=(it.title+" "+(it.short||"")+" "+(it.description||"")+" "+(it.links||[]).map(l=>l.shop).join(" ")).toLowerCase();if(!h.includes(state.q))return false;}
+    if(state.q){const h=(it.title+" "+(it.short||"")+" "+(it.description||"")+" "+(it.properties||"")+" "+(it.links||[]).map(l=>l.shop).join(" ")).toLowerCase();if(!h.includes(state.q))return false;}
     return true;
   });
   const cmp=CMP[state.sort]||CMP.priority;
@@ -219,29 +206,19 @@ function linksHTML(it){
   return out.length?'<div class="links">'+out.join("")+"</div>":"";
 }
 
-function art(it,badge){
-  const t=THEMES[(it.id-1)%THEMES.length];
-  const svg='<svg class="pic" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[it.icon]||ICONS.gift)+"</svg>";
-  const img=it.image?'<img class="photo" src="'+esc(it.image)+'" alt="" loading="lazy" onerror="this.remove()">':"";
-  return '<div class="art" style="background-color:'+t.bg+";color:"+t.fg+'">'+svg+img+badge+"</div>";
-}
-
 function card(it){
   const pl=CONFIG.priorityLabels||{};
   const ml=CONFIG.modelLabels||{};
   const pLabel=pl[String(it.priority)]||pl["3"]||"";
-  const mLabel=ml[String(it.model)]||ml["3"]||"";
+  const mLabel=ml[String(it.model||3)]||"";
+  const t=THEMES[(it.id-1)%THEMES.length]||THEMES[0];
   const badges=it.reserved
     ?'<span class="tag res">Забронировано</span>'
-    :'<div class="badges"><span class="tag p'+it.priority+'">'+esc(pLabel)+"</span>"+(mLabel?'<span class="tag tag-model">'+esc(mLabel)+"</span>":"")+"</div>";
-  const props=it.properties
-    ?'<p class="props">'+esc(it.properties)+"</p>"
-    :"";
-  const desc=it.description
-    ?'<details class="desc"><summary>Подробнее</summary><p>'+esc(it.description)+"</p></details>"
-    :"";
-  return '<article class="card" id="gift-'+it.id+'">'
-    +art(it,badges)
+    :'<span class="tag p'+it.priority+'">'+esc(pLabel)+"</span>"+(mLabel?'<span class="tag tag-model">'+esc(mLabel)+"</span>":"");
+  const props=it.properties?'<p class="props">'+esc(it.properties)+"</p>":"";
+  const desc=it.description?'<details class="desc"><summary>Подробнее</summary><p>'+esc(it.description)+"</p></details>":"";
+  return '<article class="card'+(it.reserved?" is-reserved":"")+'" id="gift-'+it.id+'" style="border-top:4px solid '+t.fg+'">'
+    +'<div class="card-top">'+badges+"</div>"
     +'<div class="card-body"><h3>'+esc(it.title)+"</h3>"
     +(it.short?'<p class="note">'+esc(it.short)+"</p>":"")
     +props
