@@ -1,35 +1,16 @@
 [
   {
     "id": 1,
-    "title": "Настольная игра «Каркассон»",
-    "short": "Классика для уютных вечеров.",
-    "description": "Подойдёт любая версия, базовой хватит. Хорошо бы с дополнением «Река», но не обязательно.",
-    "price": 2490,
+    "title": "Внешний жёсткий диск",
+    "short": "1 или 2 TB, лучше надёжный бренд",
+    "description": "",
+    "price": 0,
     "priority": 2,
     "reserved": false,
     "image": "",
-    "icon": "game",
-    "search": true,
-    "searchQuery": "каркассон настольная игра",
-    "links": [
-      { "shop": "Ozon", "label": "синяя коробка", "url": "https://www.ozon.ru/category/nastolnye-igry/" }
-    ]
-  },
-  {
-    "id": 2,
-    "title": "Наушники JBL Tune 520BT",
-    "short": "Для прогулок и работы.",
-    "description": "Цвет любой, кроме белого. Если будут со скидкой — вообще идеально.",
-    "price": 4990,
-    "priority": 1,
-    "reserved": false,
-    "image": "",
-    "icon": "headphones",
-    "search": true,
-    "links": [
-      { "shop": "DNS", "label": "чёрные", "url": "https://www.dns-shop.ru/search/?q=JBL+Tune+520BT" },
-      { "shop": "Ozon", "label": "вариант 1", "url": "https://www.ozon.ru/search/?text=jbl+tune+520bt" },
-      { "shop": "Ozon", "label": "вариант 2", "url": "https://www.ozon.ru/search/?text=jbl+tune+520bt+черные" }
-    ]
+    "icon": "gift",
+    "search": false,
+    "searchQuery": "",
+    "links": []
   }
 ]
