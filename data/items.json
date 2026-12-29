@@ -2,11 +2,12 @@
   {
     "id": 1,
     "title": "Внешний жёсткий диск",
-    "short": "1 или 2 TB, лучше надёжный бренд",
+    "short": "",
     "description": "",
     "price": 0,
     "priority": 2,
     "model": 3,
+    "properties": "1 или 2 TB, лучше надёжный бренд",
     "reserved": false,
     "image": "",
     "icon": "gift",
