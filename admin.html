@@ -33,8 +33,10 @@ tr.is-res td{opacity:.6}
 .small{font-size:.85rem;color:var(--muted)}
 .badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:.75rem;font-weight:700}
 .badge.p1{background:#c22743;color:#fff}
-.badge.p2{background:#e9a13b;color:#3d2c05}
-.badge.p3{background:#dce8d4;color:#2c4a33}
+.badge.p2{background:#f4c98e;color:#6f3800}
+.badge.p3{background:#f5e19c;color:#6b5300}
+.badge.p4{background:#cfe3c1;color:#2e5530}
+.badge.p5{background:#d6dde4;color:#465260}
 .badge.res{background:#44524a;color:#f4efe4}
 .actions{display:flex;gap:8px;flex-wrap:wrap;white-space:nowrap}
 #imgPreview{max-width:120px;max-height:80px;border-radius:8px;border:1px solid var(--line);display:block;margin-top:8px}
@@ -83,6 +85,8 @@ tr.is-res td{opacity:.6}
     <div><label>Приоритет 1</label><input type="text" id="pl1"></div>
     <div><label>Приоритет 2</label><input type="text" id="pl2"></div>
     <div><label>Приоритет 3</label><input type="text" id="pl3"></div>
+    <div><label>Приоритет 4</label><input type="text" id="pl4"></div>
+    <div><label>Приоритет 5</label><input type="text" id="pl5"></div>
   </div>
   <div class="grid3" style="margin-top:12px">
     <div><label>Модель 1</label><input type="text" id="ml1"></div>
@@ -114,7 +118,7 @@ tr.is-res td{opacity:.6}
       </select>
     </div>
     <div><label>Приоритет</label>
-      <select id="fPriority"><option value="1">1 — самый важный</option><option value="2">2</option><option value="3">3</option></select>
+            <select id="fPriority"><option value="1">1 — самый важный</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
     </div>
   </div>
   <div style="margin-top:12px"><label>Описание для кнопки «Подробнее»</label><textarea id="fDescription"></textarea></div>
@@ -183,7 +187,7 @@ async function loadAll(){
     ]);
     CONFIG=c;ITEMS=i;
   }catch(e){
-    CONFIG={owner:"",intro:"",updated:today(),telegram:"",email:"",autoSearch:true,priorityLabels:{"1":"Очень надо","2":"Буду рад","3":"Приятный бонус"},modelLabels:{"1":"Именно эта","2":"Примерная","3":"Неизвестна"}};
+    CONFIG={owner:"",intro:"",updated:today(),telegram:"",email:"",autoSearch:true,priorityLabels:{"1":"Очень надо","2":"Надо","3":"Пригодится","4":"Низкий приоритет","5":"Под вопросом"},modelLabels:{"1":"Именно эта","2":"Примерная","3":"Неизвестна"}};
     ITEMS=[];
   }
   fillConfigForm();
@@ -197,8 +201,10 @@ function fillConfigForm(){
   $("#cEmail").value=CONFIG.email||"";
   $("#cIntro").value=CONFIG.intro||"";
   $("#pl1").value=(CONFIG.priorityLabels||{})["1"]||"Очень надо";
-  $("#pl2").value=(CONFIG.priorityLabels||{})["2"]||"Буду рад";
-  $("#pl3").value=(CONFIG.priorityLabels||{})["3"]||"Приятный бонус";
+  $("#pl2").value=(CONFIG.priorityLabels||{})["2"]||"Надо";
+  $("#pl3").value=(CONFIG.priorityLabels||{})["3"]||"Пригодится";
+  $("#pl4").value=(CONFIG.priorityLabels||{})["4"]||"Низкий приоритет";
+  $("#pl5").value=(CONFIG.priorityLabels||{})["5"]||"Под вопросом";
   $("#ml1").value=(CONFIG.modelLabels||{})["1"]||"Именно эта";
   $("#ml2").value=(CONFIG.modelLabels||{})["2"]||"Примерная";
   $("#ml3").value=(CONFIG.modelLabels||{})["3"]||"Неизвестна";
@@ -213,7 +219,7 @@ function collectConfig(){
     telegram:$("#cTelegram").value.trim(),
     email:$("#cEmail").value.trim(),
     autoSearch:$("#cAutoSearch").checked,
-    priorityLabels:{"1":$("#pl1").value.trim()||"Очень надо","2":$("#pl2").value.trim()||"Буду рад","3":$("#pl3").value.trim()||"Приятный бонус"},
+    priorityLabels:{"1":$("#pl1").value.trim()||"Очень надо","2":$("#pl2").value.trim()||"Надо","3":$("#pl3").value.trim()||"Пригодится","4":$("#pl4").value.trim()||"Низкий приоритет","5":$("#pl5").value.trim()||"Под вопросом"},
     modelLabels:{"1":$("#ml1").value.trim()||"Именно эта","2":$("#ml2").value.trim()||"Примерная","3":$("#ml3").value.trim()||"Неизвестна"}
   };
 }
