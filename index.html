@@ -92,6 +92,22 @@ h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;margin:10px 0 14px}
 .reserve:hover:not(:disabled){background:var(--cran-deep)}
 .reserve:disabled{background:#e7e0d2;color:#8a8577;cursor:not-allowed}
 
+.model-line{
+  font-size:.86rem;
+  color:var(--muted);
+}
+
+.model-key{
+  font-weight:600;
+  color:#4a5a4f;
+}
+
+/* Временно скрыть кнопку брони.
+   Чтобы вернуть кнопку, удалить этот блок. */
+.reserve{
+  display:none !important;
+}
+
 .hint{display:flex;gap:10px;background:#e8f0f5;border:1px solid #c6d9e4;color:#2c4a5e;border-radius:14px;padding:12px 16px;margin:18px 0 0;font-size:.95rem}
 .count{font-size:.85rem;color:var(--muted);margin:12px 2px 0}
 .empty{text-align:center;padding:60px 20px;border:2px dashed var(--line);border-radius:var(--radius);margin:20px 0;color:var(--muted)}
@@ -101,6 +117,12 @@ footer{margin-top:60px;border-top:2px dashed var(--line);padding:28px 0 44px}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);opacity:0;background:var(--ink);color:#f7f1e3;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);max-width:min(92vw,480px);text-align:center;transition:.25s;z-index:100}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .load-error{max-width:560px;margin:40px auto;background:#fdecea;border:1px solid #f2b6b6;color:#7a1f1f;padding:18px;border-radius:14px}
+
+/* Временно скрыть подсказку про бронь.
+   Чтобы вернуть, удалить этот блок. */
+.hint{
+  display:none !important;
+}
 </style>
 </head>
 <body>
@@ -212,20 +234,35 @@ function card(it){
   const pLabel=pl[String(it.priority)]||pl["3"]||"";
   const mLabel=ml[String(it.model||3)]||"";
   const t=THEMES[(it.id-1)%THEMES.length]||THEMES[0];
+
   const badges=it.reserved
     ?'<span class="tag res">Забронировано</span>'
-    :'<span class="tag p'+it.priority+'">'+esc(pLabel)+"</span>"+(mLabel?'<span class="tag tag-model">'+esc(mLabel)+"</span>":"");
-  const props=it.properties?'<p class="props">'+esc(it.properties)+"</p>":"";
-  const desc=it.description?'<details class="desc"><summary>Подробнее</summary><p>'+esc(it.description)+"</p></details>":"";
+    :'<span class="tag p'+it.priority+'">'+esc(pLabel)+"</span>";
+
+  const modelLine=mLabel
+    ?'<p class="model-line"><span class="model-key">Модель:</span> '+esc(mLabel)+"</p>"
+    :"";
+
+  const props=it.properties
+    ?'<p class="props">'+esc(it.properties)+"</p>"
+    :"";
+
+  const desc=it.description
+    ?'<details class="desc"><summary>Подробнее</summary><p>'+esc(it.description)+"</p></details>"
+    :"";
+
   return '<article class="card'+(it.reserved?" is-reserved":"")+'" id="gift-'+it.id+'" style="border-top:4px solid '+t.fg+'">'
     +'<div class="card-top">'+badges+"</div>"
     +'<div class="card-body"><h3>'+esc(it.title)+"</h3>"
     +(it.short?'<p class="note">'+esc(it.short)+"</p>":"")
+    +modelLine
     +props
     +'<div class="meta"><span class="price">'+fmt.format(it.price)+" ₽</span></div>"
     +linksHTML(it)
     +desc
-    +(it.reserved?'<button class="reserve" disabled>Уже забронировано</button>':'<button class="reserve" data-reserve="'+it.id+'">Забронировать</button>')
+    +(it.reserved
+      ?'<button class="reserve" disabled>Уже забронировано</button>'
+      :'<button class="reserve" data-reserve="'+it.id+'">Забронировать</button>')
     +"</div></article>";
 }
 
