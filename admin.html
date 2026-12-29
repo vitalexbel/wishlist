@@ -57,8 +57,8 @@ tr.is-res td{opacity:.6}
 <div class="panel">
   <h2>Публикация на GitHub</h2>
   <p class="small">Можно просто скачать файлы и закоммитить вручную, а можно опубликовать отсюда через GitHub API. Нужен токен с правом <span class="code">Contents: Read and write</span> для одного репозитория. Токен никуда не сохраняется и используется только для запросов из этой вкладки.</p>
-  <div class="grid3" style="margin-top:10px">
-    <div><label>Репозиторий (владелец/имя)</label><input type="text" id="ghRepo" value=""></div>
+  <input type="hidden" id="ghRepo" value="vitalexbel/wishlist">
+  <div class="grid2" style="margin-top:10px">
     <div><label>Токен (одноразово, в памяти)</label><input type="password" id="ghToken" placeholder="github_pat_..."></div>
     <div><label>Ветка</label><input type="text" id="ghBranch" value="main"></div>
   </div>
@@ -84,13 +84,18 @@ tr.is-res td{opacity:.6}
     <div><label>Приоритет 2</label><input type="text" id="pl2"></div>
     <div><label>Приоритет 3</label><input type="text" id="pl3"></div>
   </div>
+  <div class="grid3" style="margin-top:12px">
+    <div><label>Модель 1</label><input type="text" id="ml1"></div>
+    <div><label>Модель 2</label><input type="text" id="ml2"></div>
+    <div><label>Модель 3</label><input type="text" id="ml3"></div>
+  </div>
   <div style="margin-top:12px"><label><input type="checkbox" id="cAutoSearch"> автокнопки поиска (Озон, ВБ, Яндекс Маркет) по умолчанию</label></div>
 </div>
 
 <h2>Подарки</h2>
 <div class="panel" style="overflow:auto">
   <table>
-    <thead><tr><th>Название</th><th>Цена</th><th>Приоритет</th><th>Статус</th><th></th></tr></thead>
+    <thead><tr><th>Название</th><th>Цена</th><th>Приоритет</th><th>Модель</th><th>Статус</th><th></th></tr></thead>
     <tbody id="itemsBody"></tbody>
   </table>
 </div>
@@ -101,11 +106,19 @@ tr.is-res td{opacity:.6}
     <div><label>Название *</label><input type="text" id="fTitle"></div>
     <div><label>Цена, ₽ *</label><input type="number" id="fPrice" min="0" step="1"></div>
     <div><label>Короткая подпись (видно в карточке)</label><input type="text" id="fShort"></div>
+    <div><label>Модель</label>
+      <select id="fModel">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+      </select>
+    </div>
     <div><label>Приоритет</label>
       <select id="fPriority"><option value="1">1 — самый важный</option><option value="2">2</option><option value="3">3</option></select>
     </div>
   </div>
   <div style="margin-top:12px"><label>Описание для кнопки «Подробнее»</label><textarea id="fDescription"></textarea></div>
+  <div style="margin-top:12px"><label>Свойства (через запятую, видно в карточке)</label><input type="text" id="fProperties" placeholder="дышащая сетка, флис, до -20"></div>
 
   <h2 style="margin-top:18px">Ссылки</h2>
   <p class="small">Можно добавить сколько угодно конкретных ссылок: два Озона, один Яндекс Маркет, Авито — что угодно.</p>
@@ -170,15 +183,11 @@ async function loadAll(){
     ]);
     CONFIG=c;ITEMS=i;
   }catch(e){
-    CONFIG={owner:"",intro:"",updated:today(),telegram:"",email:"",autoSearch:true,priorityLabels:{"1":"Очень надо","2":"Буду рад","3":"Приятный бонус"}};
+    CONFIG={owner:"",intro:"",updated:today(),telegram:"",email:"",autoSearch:true,priorityLabels:{"1":"Очень надо","2":"Буду рад","3":"Приятный бонус"},modelLabels:{"1":"Именно эта","2":"Примерная","3":"Неизвестна"}};
     ITEMS=[];
   }
   fillConfigForm();
   renderTable();
-  try{
-    const m=location.pathname.match(/^\/([^\/]+)\//);
-    if(m&&!$("#ghRepo").value&&!location.hostname.includes("localhost"))$("#ghRepo").value=m[1]+"/"+m[1]+".github.io";
-  }catch(e){}
 }
 
 function fillConfigForm(){
@@ -190,6 +199,9 @@ function fillConfigForm(){
   $("#pl1").value=(CONFIG.priorityLabels||{})["1"]||"Очень надо";
   $("#pl2").value=(CONFIG.priorityLabels||{})["2"]||"Буду рад";
   $("#pl3").value=(CONFIG.priorityLabels||{})["3"]||"Приятный бонус";
+  $("#ml1").value=(CONFIG.modelLabels||{})["1"]||"Именно эта";
+  $("#ml2").value=(CONFIG.modelLabels||{})["2"]||"Примерная";
+  $("#ml3").value=(CONFIG.modelLabels||{})["3"]||"Неизвестна";
   $("#cAutoSearch").checked=CONFIG.autoSearch!==false;
 }
 
@@ -201,7 +213,8 @@ function collectConfig(){
     telegram:$("#cTelegram").value.trim(),
     email:$("#cEmail").value.trim(),
     autoSearch:$("#cAutoSearch").checked,
-    priorityLabels:{"1":$("#pl1").value.trim()||"Очень надо","2":$("#pl2").value.trim()||"Буду рад","3":$("#pl3").value.trim()||"Приятный бонус"}
+    priorityLabels:{"1":$("#pl1").value.trim()||"Очень надо","2":$("#pl2").value.trim()||"Буду рад","3":$("#pl3").value.trim()||"Приятный бонус"},
+    modelLabels:{"1":$("#ml1").value.trim()||"Именно эта","2":$("#ml2").value.trim()||"Примерная","3":$("#ml3").value.trim()||"Неизвестна"}
   };
 }
 
@@ -228,21 +241,23 @@ function collectLinks(){
 
 function renderTable(){
   const tb=$("#itemsBody");tb.innerHTML="";
+  const pl=CONFIG.priorityLabels||{};
+  const ml=CONFIG.modelLabels||{};
   ITEMS.forEach(it=>{
     const tr=document.createElement("tr");
     if(it.reserved)tr.className="is-res";
-    const pl=CONFIG.priorityLabels||{};
-    tr.innerHTML=`<td></td><td></td><td><span class="badge p${it.priority}"></span></td><td>${it.reserved?"Занят":"Свободен"}</td>`;
-    tr.children[0].textContent=it.title;
-    tr.children[1].textContent=(it.price||0).toLocaleString("ru-RU")+" ₽";
-    tr.children[2].firstChild.textContent=pl[String(it.priority)]||pl["3"]||"";
-    const td=document.createElement("td");
-    td.innerHTML='<div class="actions"></div>';
+    const tdName=document.createElement("td");tdName.textContent=it.title;
+    const tdPrice=document.createElement("td");tdPrice.textContent=(it.price||0).toLocaleString("ru-RU")+" ₽";
+    const tdPri=document.createElement("td");tdPri.innerHTML='<span class="badge p'+it.priority+'"></span>';tdPri.firstChild.textContent=pl[String(it.priority)]||pl["3"]||"";
+    const tdModel=document.createElement("td");tdModel.innerHTML='<span class="small">'+(ml[String(it.model||3)]||"")+"</span>";
+    const tdStatus=document.createElement("td");tdStatus.textContent=it.reserved?"Занят":"Свободен";
+    const tdAct=document.createElement("td");
+    tdAct.innerHTML='<div class="actions"></div>';
     const bEdit=mkBtn("Изм.","btn-g",()=>startEdit(it.id));
     const bDup=mkBtn("Дубль","btn-g",()=>duplicate(it.id));
     const bDel=mkBtn("Удалить","btn-d",()=>{if(confirm("Удалить «"+it.title+"»?")){ITEMS=ITEMS.filter(x=>x.id!==it.id);renderTable();markDirty()}});
-    td.firstChild.append(bEdit,bDup,bDel);
-    tr.appendChild(td);
+    tdAct.firstChild.append(bEdit,bDup,bDel);
+    tr.append(tdName,tdPrice,tdPri,tdModel,tdStatus,tdAct);
     tb.appendChild(tr);
   });
 }
@@ -253,6 +268,8 @@ function clearForm(){
   $("#formTitle").textContent="Новый подарок";
   $("#fTitle").value="";$("#fPrice").value="";$("#fShort").value="";$("#fDescription").value="";
   $("#fPriority").value="2";$("#fIcon").value="gift";$("#fReserved").checked=false;
+  $("#fModel").value="3";
+  $("#fProperties").value="";
   $("#fSearch").checked=CONFIG.autoSearch!==false;$("#fQuery").value="";
   $("#fImagePath").value="";$("#imgPreview").hidden=true;$("#imgPreview").src="";
   $("#linksWrap").innerHTML="";
@@ -265,7 +282,10 @@ function startEdit(id){
   editingId=id;currentImageData=typeof it.image==="string"&&it.image.startsWith("data:")?it.image:"";
   $("#formTitle").textContent="Редактирование: "+it.title;
   $("#fTitle").value=it.title;$("#fPrice").value=it.price;$("#fShort").value=it.short||"";
-  $("#fDescription").value=it.description||"";$("#fPriority").value=String(it.priority||3);
+  $("#fDescription").value=it.description||"";
+  $("#fPriority").value=String(it.priority||3);
+  $("#fModel").value=String(it.model||3);
+  $("#fProperties").value=it.properties||"";
   $("#fReserved").checked=!!it.reserved;$("#fSearch").checked=it.search!==false;
   $("#fQuery").value=it.searchQuery||"";$("#fIcon").value=it.icon||"gift";
   $("#fImagePath").value=(it.image&&!it.image.startsWith("data:"))?it.image:"";
@@ -303,6 +323,8 @@ function saveItem(){
     description:$("#fDescription").value.trim(),
     price,
     priority:Number($("#fPriority").value),
+    model:Number($("#fModel").value),
+    properties:$("#fProperties").value.trim(),
     reserved:$("#fReserved").checked,
     image,
     icon:$("#fIcon").value,

@@ -62,6 +62,9 @@ h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;margin:10px 0 14px}
 .card:hover .pic{transform:scale(1.05)}
 .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tag{position:absolute;top:12px;left:12px;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:99px}
+.badges{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;z-index:2}
+.badges .tag{position:static}
+.tag-model{background:#fff8ee;color:#6d4e0a;border:1px dashed #d9b96a}
 .tag.p1{background:var(--cran);color:#fff}
 .tag.p2{background:var(--amber);color:#3d2c05}
 .tag.p3{background:#dce8d4;color:#2c4a33}
@@ -69,6 +72,7 @@ h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;margin:10px 0 14px}
 .card-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card h3{font-size:1.2rem;line-height:1.3}
 .note{font-size:.93rem;color:#4a5a4f}
+.props{font-size:.88rem;color:#5a6a5e;background:#f3f0e6;border-radius:8px;padding:6px 10px;margin-top:2px}
 .price{font-weight:700;background:#fbf1da;border:1px dashed #d9b96a;color:#6d4e0a;padding:4px 10px;border-radius:8px}
 .meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 
@@ -224,13 +228,23 @@ function art(it,badge){
 
 function card(it){
   const pl=CONFIG.priorityLabels||{};
-  const label=pl[String(it.priority)]||pl["3"]||"Буду рад";
-  const badge=it.reserved?'<span class="tag res">Забронировано</span>':'<span class="tag p'+it.priority+'">'+esc(label)+"</span>";
-  const desc=it.description?'<details class="desc"><summary>Подробнее</summary><p>'+esc(it.description)+"</p></details>":"";
+  const ml=CONFIG.modelLabels||{};
+  const pLabel=pl[String(it.priority)]||pl["3"]||"";
+  const mLabel=ml[String(it.model)]||ml["3"]||"";
+  const badges=it.reserved
+    ?'<span class="tag res">Забронировано</span>'
+    :'<div class="badges"><span class="tag p'+it.priority+'">'+esc(pLabel)+"</span>"+(mLabel?'<span class="tag tag-model">'+esc(mLabel)+"</span>":"")+"</div>";
+  const props=it.properties
+    ?'<p class="props">'+esc(it.properties)+"</p>"
+    :"";
+  const desc=it.description
+    ?'<details class="desc"><summary>Подробнее</summary><p>'+esc(it.description)+"</p></details>"
+    :"";
   return '<article class="card" id="gift-'+it.id+'">'
-    +art(it,badge)
+    +art(it,badges)
     +'<div class="card-body"><h3>'+esc(it.title)+"</h3>"
     +(it.short?'<p class="note">'+esc(it.short)+"</p>":"")
+    +props
     +'<div class="meta"><span class="price">'+fmt.format(it.price)+" ₽</span></div>"
     +linksHTML(it)
     +desc
