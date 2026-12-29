@@ -90,6 +90,7 @@
     "price": 1500,
     "priority": 3,
     "model": 1,
+    "properties": "",
     "reserved": false,
     "image": "",
     "icon": "gift",
@@ -100,6 +101,11 @@
         "shop": "Ozon",
         "label": "Нужная модель",
         "url": "https://www.ozon.ru/product/kardrider-ugreen-cm812-45167-4-in-1-card-reader-tsvet-chernyy-1782201254/"
+      },
+      {
+        "shop": "DNS",
+        "label": "Вроде дешевле, с гарантией",
+        "url": "https://www.dns-shop.ru/product/2052ade56f85b9d7/kard-rider-ugreen-cm812/"
       }
     ]
   },
