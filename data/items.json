@@ -2,12 +2,11 @@
   {
     "id": 1,
     "title": "Внешний жёсткий диск",
-    "short": "",
+    "short": "1 или 2 TB, лучше надёжный бренд",
     "description": "",
     "price": 0,
     "priority": 2,
     "model": 3,
-    "properties": "1 или 2 TB, лучше надёжный бренд",
     "reserved": false,
     "image": "",
     "icon": "gift",
@@ -39,7 +38,7 @@
   {
     "id": 3,
     "title": "Балаклава powderLife Premium",
-    "short": "Именно эта модель, с дышащей сеткой",
+    "short": "С дышащей сеткой",
     "description": "",
     "price": 800,
     "priority": 1,
@@ -106,8 +105,8 @@
   },
   {
     "id": 6,
-    "title": "Лоток 5 секций, сетка, чёрный",
-    "short": "Именно эта модель",
+    "title": "Лоток для бумаг",
+    "short": "5 секций, чёрная сетка, металл",
     "description": "",
     "price": 1200,
     "priority": 1,
@@ -128,7 +127,7 @@
   {
     "id": 7,
     "title": "Отвертка аккумуляторная",
-    "short": "Модель примерная, но отзывы вроде норм",
+    "short": "",
     "description": "",
     "price": 2000,
     "priority": 3,
@@ -141,7 +140,7 @@
     "links": [
       {
         "shop": "Ozon",
-        "label": "Xiaomi 4V 2000mAh",
+        "label": "Xiaomi 4V 2000mAh, вроде норм",
         "url": "https://www.ozon.ru/product/akkumulyatornaya-otvertka-4v-2000mah-26-bits-set-3801262-2964594123/"
       }
     ]
@@ -149,7 +148,7 @@
   {
     "id": 8,
     "title": "Тёрка для цедры",
-    "short": "Модель примерная, но вроде норм",
+    "short": "",
     "description": "",
     "price": 650,
     "priority": 2,
@@ -162,7 +161,7 @@
     "links": [
       {
         "shop": "Ozon",
-        "label": "",
+        "label": "Вроде норм",
         "url": "https://www.ozon.ru/product/uzkaya-terka-dlya-tsedry-syra-shokolada-orehov-chernaya-712602198/"
       }
     ]
