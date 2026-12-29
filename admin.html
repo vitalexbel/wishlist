@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Админ — список желаний</title>
+<style>
+:root{--paper:#faf4e8;--card:#fffdf7;--ink:#26332b;--muted:#5a6a5e;--line:#e3d8c4;--pine:#1e5c40;--pine-deep:#143d2b;--cran:#c22743;--amber:#e9a13b;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:20px 0;border-bottom:2px dashed var(--line);margin-bottom:20px}
+h1{font-family:Georgia,serif;font-size:1.6rem}
+h2{font-size:1.05rem;margin:22px 0 10px;color:var(--pine)}
+a{color:var(--pine)}
+button{font:inherit;cursor:pointer;border:none;border-radius:10px;padding:9px 14px;font-weight:600}
+.btn-p{background:var(--pine);color:#fdf8ee}
+.btn-p:hover{background:var(--pine-deep)}
+.btn-g{background:#eef4ea;color:var(--pine);border:1.5px solid #cddcc4}
+.btn-d{background:#fdecea;color:var(--cran);border:1.5px solid #f2b6b6}
+input[type=text],input[type=url],input[type=number],input[type=password],select,textarea{width:100%;padding:9px 11px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font:inherit;color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--muted);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+tr.is-res td{opacity:.6}
+.row-links{display:grid;grid-template-columns:130px 1fr 1fr 34px;gap:8px;margin-bottom:8px}
+.small{font-size:.85rem;color:var(--muted)}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:.75rem;font-weight:700}
+.badge.p1{background:#c22743;color:#fff}
+.badge.p2{background:#e9a13b;color:#3d2c05}
+.badge.p3{background:#dce8d4;color:#2c4a33}
+.badge.res{background:#44524a;color:#f4efe4}
+.actions{display:flex;gap:8px;flex-wrap:wrap;white-space:nowrap}
+#imgPreview{max-width:120px;max-height:80px;border-radius:8px;border:1px solid var(--line);display:block;margin-top:8px}
+.status{margin-top:10px;font-size:.9rem;min-height:1.2em}
+.status.ok{color:var(--pine)}
+.status.err{color:var(--cran)}
+.code{background:#f3ecdc;padding:2px 6px;border-radius:6px;font-family:Consolas,monospace;font-size:.9em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Админ-панель</h1>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <a href="index.html"><button class="btn-g" type="button">Открыть сайт</button></a>
+    <button class="btn-g" id="reloadBtn" type="button">Перечитать из файлов</button>
+  </div>
+</header>
+
+<div class="panel">
+  <h2>Публикация на GitHub</h2>
+  <p class="small">Можно просто скачать файлы и закоммитить вручную, а можно опубликовать отсюда через GitHub API. Нужен токен с правом <span class="code">Contents: Read and write</span> для одного репозитория. Токен никуда не сохраняется и используется только для запросов из этой вкладки.</p>
+  <div class="grid3" style="margin-top:10px">
+    <div><label>Репозиторий (владелец/имя)</label><input type="text" id="ghRepo" value=""></div>
+    <div><label>Токен (одноразово, в памяти)</label><input type="password" id="ghToken" placeholder="github_pat_..."></div>
+    <div><label>Ветка</label><input type="text" id="ghBranch" value="main"></div>
+  </div>
+  <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+    <button class="btn-p" id="publishBtn" type="button">Опубликовать всё через GitHub</button>
+    <button class="btn-g" id="dlItems" type="button">Скачать items.json</button>
+    <button class="btn-g" id="dlConfig" type="button">Скачать config.json</button>
+  </div>
+  <p class="status" id="pubStatus"></p>
+</div>
+
+<h2>Настройки</h2>
+<div class="panel">
+  <div class="grid2">
+    <div><label>Имя</label><input type="text" id="cOwner"></div>
+    <div><label>Дата обновления</label><input type="text" id="cUpdated" placeholder="YYYY-MM-DD"></div>
+    <div><label>Telegram (без @)</label><input type="text" id="cTelegram"></div>
+    <div><label>Email (запасной)</label><input type="text" id="cEmail"></div>
+  </div>
+  <div style="margin-top:12px"><label>Вступительный текст</label><textarea id="cIntro"></textarea></div>
+  <div class="grid3" style="margin-top:12px">
+    <div><label>Приоритет 1</label><input type="text" id="pl1"></div>
+    <div><label>Приоритет 2</label><input type="text" id="pl2"></div>
+    <div><label>Приоритет 3</label><input type="text" id="pl3"></div>
+  </div>
+  <div style="margin-top:12px"><label><input type="checkbox" id="cAutoSearch"> автокнопки поиска (Озон, ВБ, Яндекс Маркет) по умолчанию</label></div>
+</div>
+
+<h2>Подарки</h2>
+<div class="panel" style="overflow:auto">
+  <table>
+    <thead><tr><th>Название</th><th>Цена</th><th>Приоритет</th><th>Статус</th><th></th></tr></thead>
+    <tbody id="itemsBody"></tbody>
+  </table>
+</div>
+
+<h2 id="formTitle">Новый подарок</h2>
+<div class="panel">
+  <div class="grid2">
+    <div><label>Название *</label><input type="text" id="fTitle"></div>
+    <div><label>Цена, ₽ *</label><input type="number" id="fPrice" min="0" step="1"></div>
+    <div><label>Короткая подпись (видно в карточке)</label><input type="text" id="fShort"></div>
+    <div><label>Приоритет</label>
+      <select id="fPriority"><option value="1">1 — самый важный</option><option value="2">2</option><option value="3">3</option></select>
+    </div>
+  </div>
+  <div style="margin-top:12px"><label>Описание для кнопки «Подробнее»</label><textarea id="fDescription"></textarea></div>
+
+  <h2 style="margin-top:18px">Ссылки</h2>
+  <p class="small">Можно добавить сколько угодно конкретных ссылок: два Озона, один Яндекс Маркет, Авито — что угодно.</p>
+  <div id="linksWrap" style="margin-top:10px"></div>
+  <button class="btn-g" id="addLinkBtn" type="button">+ Добавить ссылку</button>
+
+  <div class="grid2" style="margin-top:16px">
+    <div>
+      <label><input type="checkbox" id="fSearch"> добавить автокнопки поиска по названию</label>
+      <label style="margin-top:8px">Свой поисковый запрос (если пусто — название)</label>
+      <input type="text" id="fQuery">
+    </div>
+    <div>
+      <label>Иконка (если нет фото)</label>
+      <select id="fIcon">
+        <option value="gift">Подарок</option><option value="game">Игра</option><option value="headphones">Наушники</option>
+        <option value="moka">Кофеварка</option><option value="certificate">Сертификат</option><option value="blanket">Плед</option>
+        <option value="pen">Ручка</option><option value="lamp">Лампа</option><option value="mug">Кружка</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:16px">
+    <div>
+      <label>Фото: загрузить (сожмётся и встроится в JSON)</label>
+      <input type="file" id="fImageFile" accept="image/*">
+      <p class="small" style="margin-top:6px">Рекомендую до ~300 КБ. Панель сожмёт до 900 px.</p>
+    </div>
+    <div>
+      <label>или путь к файлу в репозитории</label>
+      <input type="text" id="fImagePath" placeholder="img/photo.jpg">
+      <img id="imgPreview" alt="" hidden>
+    </div>
+  </div>
+
+  <div style="margin-top:12px"><label><input type="checkbox" id="fReserved"> уже забронировано</label></div>
+
+  <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+    <button class="btn-p" id="saveItemBtn" type="button">Сохранить подарок</button>
+    <button class="btn-g" id="cancelBtn" type="button">Очистить форму</button>
+  </div>
+  <p class="status" id="itemStatus"></p>
+</div>
+
+<p class="small" style="margin:20px 0">После публикации подожди ~1 минуту, пока GitHub Pages обновит сайт.</p>
+</div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const SHOP_PRESETS=["Ozon","Wildberries","Яндекс Маркет","Мегамаркет","Авито","DNS","Читай-город","Другое"];
+let CONFIG={},ITEMS=[],editingId=null,currentImageData="";
+
+function nextId(){return ITEMS.reduce((m,i)=>Math.max(m,i.id||0),0)+1}
+function today(){return new Date().toISOString().slice(0,10)}
+
+async function loadAll(){
+  try{
+    const [c,i]=await Promise.all([
+      fetch("data/config.json",{cache:"no-store"}).then(r=>r.json()),
+      fetch("data/items.json",{cache:"no-store"}).then(r=>r.json())
+    ]);
+    CONFIG=c;ITEMS=i;
+  }catch(e){
+    CONFIG={owner:"",intro:"",updated:today(),telegram:"",email:"",autoSearch:true,priorityLabels:{"1":"Очень надо","2":"Буду рад","3":"Приятный бонус"}};
+    ITEMS=[];
+  }
+  fillConfigForm();
+  renderTable();
+  try{
+    const m=location.pathname.match(/^\/([^\/]+)\//);
+    if(m&&!$("#ghRepo").value&&!location.hostname.includes("localhost"))$("#ghRepo").value=m[1]+"/"+m[1]+".github.io";
+  }catch(e){}
+}
+
+function fillConfigForm(){
+  $("#cOwner").value=CONFIG.owner||"";
+  $("#cUpdated").value=CONFIG.updated||today();
+  $("#cTelegram").value=CONFIG.telegram||"";
+  $("#cEmail").value=CONFIG.email||"";
+  $("#cIntro").value=CONFIG.intro||"";
+  $("#pl1").value=(CONFIG.priorityLabels||{})["1"]||"Очень надо";
+  $("#pl2").value=(CONFIG.priorityLabels||{})["2"]||"Буду рад";
+  $("#pl3").value=(CONFIG.priorityLabels||{})["3"]||"Приятный бонус";
+  $("#cAutoSearch").checked=CONFIG.autoSearch!==false;
+}
+
+function collectConfig(){
+  return {
+    owner:$("#cOwner").value.trim(),
+    intro:$("#cIntro").value.trim(),
+    updated:$("#cUpdated").value.trim()||today(),
+    telegram:$("#cTelegram").value.trim(),
+    email:$("#cEmail").value.trim(),
+    autoSearch:$("#cAutoSearch").checked,
+    priorityLabels:{"1":$("#pl1").value.trim()||"Очень надо","2":$("#pl2").value.trim()||"Буду рад","3":$("#pl3").value.trim()||"Приятный бонус"}
+  };
+}
+
+function linkRow(shop="",label="",url=""){
+  const div=document.createElement("div");
+  div.className="row-links";
+  const sel=document.createElement("select");
+  SHOP_PRESETS.forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent=s;if(s===shop)o.selected=true;sel.appendChild(o)});
+  if(shop&&!SHOP_PRESETS.includes(shop)){const o=document.createElement("option");o.value=shop;o.textContent=shop;o.selected=true;sel.appendChild(o)}
+  const lab=document.createElement("input");lab.type="text";lab.placeholder="подпись, напр. «синий»";lab.value=label;
+  const u=document.createElement("input");u.type="url";u.placeholder="https://...";u.value=url;
+  const del=document.createElement("button");del.type="button";del.className="btn-d";del.textContent="×";del.onclick=()=>div.remove();
+  div.append(sel,lab,u,del);
+  $("#linksWrap").appendChild(div);
+}
+
+function collectLinks(){
+  return [...$("#linksWrap").children].map(r=>({
+    shop:r.children[0].value.trim(),
+    label:r.children[1].value.trim(),
+    url:r.children[2].value.trim()
+  })).filter(l=>l.url&&l.shop);
+}
+
+function renderTable(){
+  const tb=$("#itemsBody");tb.innerHTML="";
+  ITEMS.forEach(it=>{
+    const tr=document.createElement("tr");
+    if(it.reserved)tr.className="is-res";
+    const pl=CONFIG.priorityLabels||{};
+    tr.innerHTML=`<td></td><td></td><td><span class="badge p${it.priority}"></span></td><td>${it.reserved?"Занят":"Свободен"}</td>`;
+    tr.children[0].textContent=it.title;
+    tr.children[1].textContent=(it.price||0).toLocaleString("ru-RU")+" ₽";
+    tr.children[2].firstChild.textContent=pl[String(it.priority)]||pl["3"]||"";
+    const td=document.createElement("td");
+    td.innerHTML='<div class="actions"></div>';
+    const bEdit=mkBtn("Изм.","btn-g",()=>startEdit(it.id));
+    const bDup=mkBtn("Дубль","btn-g",()=>duplicate(it.id));
+    const bDel=mkBtn("Удалить","btn-d",()=>{if(confirm("Удалить «"+it.title+"»?")){ITEMS=ITEMS.filter(x=>x.id!==it.id);renderTable();markDirty()}});
+    td.firstChild.append(bEdit,bDup,bDel);
+    tr.appendChild(td);
+    tb.appendChild(tr);
+  });
+}
+function mkBtn(text,cls,fn){const b=document.createElement("button");b.type="button";b.className=cls;b.textContent=text;b.onclick=fn;return b}
+
+function clearForm(){
+  editingId=null;currentImageData="";
+  $("#formTitle").textContent="Новый подарок";
+  $("#fTitle").value="";$("#fPrice").value="";$("#fShort").value="";$("#fDescription").value="";
+  $("#fPriority").value="2";$("#fIcon").value="gift";$("#fReserved").checked=false;
+  $("#fSearch").checked=CONFIG.autoSearch!==false;$("#fQuery").value="";
+  $("#fImagePath").value="";$("#imgPreview").hidden=true;$("#imgPreview").src="";
+  $("#linksWrap").innerHTML="";
+  linkRow();
+  $("#itemStatus").textContent="";
+}
+
+function startEdit(id){
+  const it=ITEMS.find(x=>x.id===id);if(!it)return;
+  editingId=id;currentImageData=typeof it.image==="string"&&it.image.startsWith("data:")?it.image:"";
+  $("#formTitle").textContent="Редактирование: "+it.title;
+  $("#fTitle").value=it.title;$("#fPrice").value=it.price;$("#fShort").value=it.short||"";
+  $("#fDescription").value=it.description||"";$("#fPriority").value=String(it.priority||3);
+  $("#fReserved").checked=!!it.reserved;$("#fSearch").checked=it.search!==false;
+  $("#fQuery").value=it.searchQuery||"";$("#fIcon").value=it.icon||"gift";
+  $("#fImagePath").value=(it.image&&!it.image.startsWith("data:"))?it.image:"";
+  const img=$("#imgPreview");
+  if(it.image){img.src=it.image;img.hidden=false}else{img.hidden=true}
+  $("#linksWrap").innerHTML="";
+  (it.links||[]).forEach(l=>linkRow(l.shop,l.label,l.url));
+  if(!(it.links||[]).length)linkRow();
+  $("#itemStatus").textContent="";
+  location.hash="formTitle";
+}
+
+function duplicate(id){
+  const it=ITEMS.find(x=>x.id===id);if(!it)return;
+  const copy=JSON.parse(JSON.stringify(it));
+  copy.id=nextId();copy.title+=" (копия)";copy.reserved=false;
+  ITEMS.push(copy);renderTable();startEdit(copy.id);markDirty();
+}
+
+function saveItem(){
+  const title=$("#fTitle").value.trim();
+  const price=Number($("#fPrice").value);
+  const st=$("#itemStatus");
+  if(!title){st.className="status err";st.textContent="Название обязательно.";return}
+  if(!Number.isFinite(price)||price<0){st.className="status err";st.textContent="Цена должна быть неотрицательным числом.";return}
+  const links=collectLinks();
+  const bad=links.find(l=>!/^https?:\/\//i.test(l.url));
+  if(bad){st.className="status err";st.textContent="Ссылка для «"+bad.shop+"» должна начинаться с http(s)://";return}
+
+  const image=currentImageData||$("#fImagePath").value.trim();
+  const obj={
+    id:editingId||nextId(),
+    title,
+    short:$("#fShort").value.trim(),
+    description:$("#fDescription").value.trim(),
+    price,
+    priority:Number($("#fPriority").value),
+    reserved:$("#fReserved").checked,
+    image,
+    icon:$("#fIcon").value,
+    search:$("#fSearch").checked,
+    searchQuery:$("#fQuery").value.trim(),
+    links
+  };
+  if(editingId){ITEMS=ITEMS.map(x=>x.id===editingId?obj:x)}else{ITEMS.push(obj)}
+  renderTable();clearForm();markDirty();
+  st.className="status ok";st.textContent="Сохранено в памяти панели. Теперь нажми «Опубликовать» или скачай JSON.";
+}
+
+let dirty=false;
+function markDirty(){dirty=true;$("#cUpdated").value=today()}
+
+function download(name,text){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type:"application/json"}));
+  a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+async function ghPut(path,content,repo,branch,token){
+  const base=`https://api.github.com/repos/${repo}/contents/${path}`;
+  const headers={Authorization:"token "+token,Accept:"application/vnd.github+json"};
+  let sha;
+  const r=await fetch(base,{headers});
+  if(r.ok){sha=(await r.json()).sha}
+  const body=JSON.stringify({
+    message:"Update "+path+" via admin panel",
+    content:btoa(unescape(encodeURIComponent(content))),
+    branch,
+    ...(sha?{sha}:{})
+  });
+  const put=await fetch(base,{method:"PUT",headers:{...headers,"Content-Type":"application/json"},body});
+  if(!put.ok){
+    const j=await put.json().catch(()=>({}));
+    throw new Error(j.message||("HTTP "+put.status));
+  }
+}
+
+async function publish(){
+  const repo=$("#ghRepo").value.trim();
+  const token=$("#ghToken").value.trim();
+  const branch=$("#ghBranch").value.trim()||"main";
+  const st=$("#pubStatus");
+  if(!repo||!token){st.className="status err";st.textContent="Укажи репозиторий и токен.";return}
+  st.className="status";st.textContent="Публикую…";
+  try{
+    const cfg=collectConfig();
+    cfg.updated=today();
+    await ghPut("data/config.json",JSON.stringify(cfg,null,2),repo,branch,token);
+    await ghPut("data/items.json",JSON.stringify(ITEMS,null,2),repo,branch,token);
+    dirty=false;
+    st.className="status ok";st.textContent="Готово. GitHub Pages обновится примерно за минуту.";
+    await loadAll();
+  }catch(e){
+    st.className="status err";st.textContent="Ошибка публикации: "+e.message;
+  }
+}
+
+function compressImage(file){
+  return new Promise((res,rej)=>{
+    const img=new Image();
+    const url=URL.createObjectURL(file);
+    img.onload=()=>{
+      const max=900;
+      let w=img.width,h=img.height;
+      if(Math.max(w,h)>max){const k=max/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
+      const c=document.createElement("canvas");c.width=w;c.height=h;
+      const ctx=c.getContext("2d");
+      ctx.fillStyle="#ffffff";ctx.fillRect(0,0,w,h);
+      ctx.drawImage(img,0,0,w,h);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL("image/jpeg",.82));
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("Не удалось прочитать изображение"))};
+    img.src=url;
+  });
+}
+
+$("#addLinkBtn").onclick=()=>linkRow();
+$("#saveItemBtn").onclick=saveItem;
+$("#cancelBtn").onclick=clearForm;
+$("#dlItems").onclick=()=>download("items.json",JSON.stringify(ITEMS,null,2));
+$("#dlConfig").onclick=()=>download("config.json",JSON.stringify(collectConfig(),null,2));
+$("#publishBtn").onclick=publish;
+$("#reloadBtn").onclick=async()=>{
+  if(dirty&&!confirm("Есть несохранённые изменения в памяти панели. Перечитать файлы и потерять их?"))return;
+  clearForm();await loadAll();dirty=false;
+};
+$("#fImageFile").addEventListener("change",async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    currentImageData=await compressImage(f);
+    $("#fImagePath").value="";
+    const img=$("#imgPreview");img.src=currentImageData;img.hidden=false;
+    $("#itemStatus").className="status ok";
+    $("#itemStatus").textContent="Фото сжато до "+Math.round(currentImageData.length*0.75/1024)+" КБ и будет встроено в JSON.";
+  }catch(err){
+    $("#itemStatus").className="status err";$("#itemStatus").textContent=err.message;
+  }
+});
+$("#fImagePath").addEventListener("input",()=>{
+  currentImageData="";
+  const v=$("#fImagePath").value.trim();
+  const img=$("#imgPreview");
+  if(v){img.src=v;img.hidden=false}else{img.hidden=true}
+});
+
+loadAll().then(clearForm);
+</script>
+</body>
+</html>
