@@ -12,5 +12,45 @@
     "search": false,
     "searchQuery": "",
     "links": []
+  },
+  {
+    "id": 2,
+    "title": "Форма для канеле силиконовая",
+    "short": "Большая, 21.5 на 28.8 см",
+    "description": "",
+    "price": 623,
+    "priority": 2,
+    "reserved": false,
+    "image": "",
+    "icon": "gift",
+    "search": false,
+    "searchQuery": "",
+    "links": [
+      {
+        "shop": "Ozon",
+        "label": "Нужная модель",
+        "url": "https://www.ozon.ru/product/forma-silikonovaya-dlya-kanele-2459658992/"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Балаклава powderLife Premium",
+    "short": "Именно эта модель, с дышащей сеткой",
+    "description": "",
+    "price": 800,
+    "priority": 1,
+    "reserved": false,
+    "image": "",
+    "icon": "gift",
+    "search": false,
+    "searchQuery": "",
+    "links": [
+      {
+        "shop": "Ozon",
+        "label": "",
+        "url": "https://www.ozon.ru/product/balaklava-powderlife-premium-1-sht-5351704513/"
+      }
+    ]
   }
 ]
