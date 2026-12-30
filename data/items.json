@@ -59,11 +59,12 @@
   {
     "id": 4,
     "title": "Паяльник FMchip FM03 65 Вт",
-    "short": "Без доп.стержней",
+    "short": "Без доп. стержней, но можно и с 2 доп стержнями",
     "description": "",
     "price": 1200,
     "priority": 2,
     "model": 1,
+    "properties": "",
     "reserved": false,
     "image": "",
     "icon": "gift",
@@ -72,13 +73,18 @@
     "links": [
       {
         "shop": "Ozon",
-        "label": "Объявление 1",
+        "label": "Без стержней 1",
         "url": "https://www.ozon.ru/product/fmchip-payalnik-65-vt-2383284224/"
       },
       {
         "shop": "Ozon",
-        "label": "Объявление 2",
+        "label": "Без стержней 2",
         "url": "https://www.ozon.ru/product/fmchip-payalnik-65-vt-2897476507/"
+      },
+      {
+        "shop": "Ozon",
+        "label": "С 2 стержнями",
+        "url": "https://www.ozon.ru/product/fmchip-payalnik-65-vt-2761750946/"
       }
     ]
   },
