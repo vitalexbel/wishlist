@@ -357,19 +357,40 @@ async function ghPut(path,content,repo,branch,token){
   const base=`https://api.github.com/repos/${repo}/contents/${path}`;
   const headers={Authorization:"token "+token,Accept:"application/vnd.github+json"};
   let sha;
+  let currentContent="";
+  
   const r=await fetch(base,{headers});
-  if(r.ok){sha=(await r.json()).sha}
+  if(r.ok){
+    const data=await r.json();
+    sha=data.sha;
+    if(data.content){
+      try{
+        // Декодируем текущее содержимое файла из base64 для сравнения
+        currentContent = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
+      }catch(e){
+        try{ currentContent = atob(data.content.replace(/\n/g, '')); }catch(e2){}
+      }
+    }
+  }
+  
+  // Если содержимое полностью совпадает, пропускаем создание коммита
+  if(currentContent === content) {
+    return false;
+  }
+
   const body=JSON.stringify({
     message:"Update "+path+" via admin panel",
     content:btoa(unescape(encodeURIComponent(content))),
     branch,
     ...(sha?{sha}:{})
   });
+  
   const put=await fetch(base,{method:"PUT",headers:{...headers,"Content-Type":"application/json"},body});
   if(!put.ok){
     const j=await put.json().catch(()=>({}));
     throw new Error(j.message||("HTTP "+put.status));
   }
+  return true;
 }
 
 async function publish(){
@@ -382,10 +403,17 @@ async function publish(){
   try{
     const cfg=collectConfig();
     cfg.updated=today();
-    await ghPut("data/config.json",JSON.stringify(cfg,null,2),repo,branch,token);
-    await ghPut("data/items.json",JSON.stringify(ITEMS,null,2),repo,branch,token);
+    
+    // Записываем, были ли реальные изменения
+    const cChanged = await ghPut("data/config.json",JSON.stringify(cfg,null,2),repo,branch,token);
+    const iChanged = await ghPut("data/items.json",JSON.stringify(ITEMS,null,2),repo,branch,token);
+    
     dirty=false;
-    st.className="status ok";st.textContent="Готово. GitHub Pages обновится примерно за минуту.";
+    if(cChanged || iChanged){
+      st.className="status ok";st.textContent="Готово. Изменения опубликованы. GitHub Pages обновится примерно за минуту.";
+    } else {
+      st.className="status ok";st.textContent="Изменений нет. Новые коммиты не создавались.";
+    }
     await loadAll();
   }catch(e){
     st.className="status err";st.textContent="Ошибка публикации: "+e.message;
