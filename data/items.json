@@ -36,27 +36,6 @@
     ]
   },
   {
-    "id": 3,
-    "title": "Балаклава powderLife Premium",
-    "short": "С дышащей сеткой",
-    "description": "",
-    "price": 800,
-    "priority": 1,
-    "model": 1,
-    "reserved": false,
-    "image": "",
-    "icon": "gift",
-    "search": false,
-    "searchQuery": "",
-    "links": [
-      {
-        "shop": "Ozon",
-        "label": "Нужная модель",
-        "url": "https://www.ozon.ru/product/balaklava-powderlife-premium-1-sht-5351704513/"
-      }
-    ]
-  },
-  {
     "id": 4,
     "title": "Паяльник FMchip FM03 65 Вт",
     "short": "Без доп. стержней, но можно и с 2 доп стержнями",
@@ -116,27 +95,6 @@
     ]
   },
   {
-    "id": 6,
-    "title": "Лоток для бумаг",
-    "short": "5 секций, чёрная сетка, металл",
-    "description": "",
-    "price": 1200,
-    "priority": 1,
-    "model": 1,
-    "reserved": false,
-    "image": "",
-    "icon": "gift",
-    "search": false,
-    "searchQuery": "",
-    "links": [
-      {
-        "shop": "Ozon",
-        "label": "Нужная модель",
-        "url": "https://www.ozon.ru/product/lotok-gorizontalnyy-5-sektsiy-3931822994/"
-      }
-    ]
-  },
-  {
     "id": 7,
     "title": "Отвертка аккумуляторная",
     "short": "",
@@ -154,27 +112,6 @@
         "shop": "Ozon",
         "label": "Xiaomi 4V 2000mAh, вроде норм",
         "url": "https://www.ozon.ru/product/akkumulyatornaya-otvertka-4v-2000mah-26-bits-set-3801262-2964594123/"
-      }
-    ]
-  },
-  {
-    "id": 8,
-    "title": "Тёрка для цедры",
-    "short": "",
-    "description": "",
-    "price": 650,
-    "priority": 2,
-    "model": 2,
-    "reserved": false,
-    "image": "",
-    "icon": "gift",
-    "search": false,
-    "searchQuery": "",
-    "links": [
-      {
-        "shop": "Ozon",
-        "label": "Вроде норм",
-        "url": "https://www.ozon.ru/product/uzkaya-terka-dlya-tsedry-syra-shokolada-orehov-chernaya-712602198/"
       }
     ]
   }
